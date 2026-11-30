@@ -9,6 +9,7 @@ dependencies = [
     "pika>=1.4.4",
     "psycopg[binary]>=3.3,<4",
     "redis>=6,<9",
+    "sqlmodel>=0.0.50",
 ]
 
 [tool.ruff]
