@@ -1,5 +1,5 @@
-# uv run --no-project --python 3.14t python -X gil=0 main.py
-# uv run --no-project --python 3.14t python -X gil=1 main.py
+# uv run --no-project --python 3.15t python -X gil=0 main.py
+# uv run --no-project --python 3.15t python -X gil=1 main.py
 
 import sys
 import threading
