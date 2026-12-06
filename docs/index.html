@@ -1,0 +1,1974 @@
+<!doctype html>
+<html lang="zh-Hans">
+        <head>
+                <meta charset="utf-8" />
+                <meta
+                        name="viewport"
+                        content="width=device-width, initial-scale=1"
+                />
+                <title>The Future Belongs To The Weird — 朗读对照</title>
+                <style>
+                        :root {
+                                --bg: #f6f1e8;
+                                --bg-raised: #fffdf8;
+                                --ink: #1c1915;
+                                --ink-soft: #5c574e;
+                                --rule: #ddd4c4;
+                                --accent: #6b4f2a;
+                                --accent-soft: #e9ddc8;
+                                --player: #2b2722;
+                                --player-ink: #f4efe6;
+                                --player-muted: #c4bbae;
+                                --focus: #8a5a2b;
+                        }
+                        @media (prefers-color-scheme: dark) {
+                                :root {
+                                        --bg: #1c1a17;
+                                        --bg-raised: #26221c;
+                                        --ink: #efe8dc;
+                                        --ink-soft: #b5ad9f;
+                                        --rule: #3d3830;
+                                        --accent: #e2c48a;
+                                        --accent-soft: #3a3226;
+                                        --player: #12110f;
+                                        --player-ink: #f4efe6;
+                                        --player-muted: #9a9286;
+                                        --focus: #e2c48a;
+                                }
+                        }
+                        * {
+                                box-sizing: border-box;
+                        }
+                        html,
+                        body {
+                                margin: 0;
+                                padding: 0;
+                        }
+                        html {
+                                scroll-padding-bottom: 7.5rem;
+                        }
+                        body {
+                                background: var(--bg);
+                                color: var(--ink);
+                                font-family:
+                                        "Iowan Old Style", "Palatino Linotype",
+                                        Palatino, "Source Serif 4",
+                                        "Noto Serif SC", "Songti SC",
+                                        "Hiragino Mincho ProN", Georgia,
+                                        "Times New Roman", serif;
+                                line-height: 1.75;
+                                font-size: 20px;
+                                text-rendering: optimizeLegibility;
+                                -webkit-font-smoothing: antialiased;
+                        }
+                        a {
+                                color: var(--accent);
+                        }
+                        a:hover {
+                                text-decoration-thickness: 2px;
+                        }
+                        .wrap {
+                                max-width: 42rem;
+                                margin: 0 auto;
+                                padding: 2.25rem 1.35rem 9.5rem;
+                        }
+                        .meta {
+                                font-family:
+                                        "Avenir Next", "Segoe UI",
+                                        "PingFang SC", "Hiragino Sans GB",
+                                        "Noto Sans SC", "Helvetica Neue",
+                                        sans-serif;
+                                font-size: 0.78rem;
+                                letter-spacing: 0.04em;
+                                color: var(--ink-soft);
+                                display: flex;
+                                flex-wrap: wrap;
+                                gap: 0.35rem 0.85rem;
+                                margin-bottom: 1.75rem;
+                        }
+                        .meta a {
+                                color: inherit;
+                        }
+                        .lead {
+                                font-family:
+                                        "Avenir Next", "Segoe UI",
+                                        "PingFang SC", "Noto Sans SC",
+                                        sans-serif;
+                                font-size: 0.85rem;
+                                color: var(--ink-soft);
+                                line-height: 1.6;
+                                margin: 0 0 2rem;
+                        }
+                        .seg {
+                                display: grid;
+                                grid-template-columns: 2.1rem 1fr;
+                                gap: 0.6rem 0.85rem;
+                                padding: 0.95rem 0.9rem 1.05rem 0.7rem;
+                                margin: 0 -0.7rem;
+                                border-radius: 10px;
+                                cursor: pointer;
+                                border-left: 3px solid transparent;
+                                transition:
+                                        background 0.2s ease,
+                                        border-color 0.2s ease;
+                                scroll-margin-top: 1.25rem;
+                                scroll-margin-bottom: 8rem;
+                        }
+                        .seg:hover {
+                                background: color-mix(
+                                        in srgb,
+                                        var(--accent-soft) 55%,
+                                        transparent
+                                );
+                        }
+                        .seg.is-active {
+                                background: var(--accent-soft);
+                                border-left-color: var(--accent);
+                        }
+                        .seg:focus-visible {
+                                outline: 2px solid var(--focus);
+                                outline-offset: 2px;
+                        }
+                        .seg-num {
+                                font-family:
+                                        "Avenir Next", "Segoe UI", sans-serif;
+                                font-size: 0.72rem;
+                                letter-spacing: 0.04em;
+                                color: var(--ink-soft);
+                                padding-top: 0.45em;
+                                user-select: none;
+                        }
+                        .seg.is-active .seg-num {
+                                color: var(--accent);
+                                font-weight: 600;
+                        }
+                        .seg-body {
+                                min-width: 0;
+                        }
+                        .seg-en {
+                                margin: 0;
+                                font-size: 1.05rem;
+                                font-weight: 400;
+                        }
+                        h1.seg-en {
+                                font-size: 2.05rem;
+                                line-height: 1.2;
+                                letter-spacing: -0.02em;
+                                font-weight: 600;
+                                margin: 0;
+                        }
+                        .seg-sub {
+                                font-style: italic;
+                                font-size: 1.15rem;
+                                color: var(--ink-soft);
+                        }
+                        .seg-zh {
+                                margin: 0.55rem 0 0;
+                                font-size: 0.95rem;
+                                line-height: 1.8;
+                                color: var(--ink-soft);
+                        }
+                        .foot {
+                                margin-top: 2.75rem;
+                                padding-top: 1.1rem;
+                                border-top: 1px solid var(--rule);
+                                font-family:
+                                        "Avenir Next", "Segoe UI",
+                                        "PingFang SC", "Noto Sans SC",
+                                        sans-serif;
+                                font-size: 0.78rem;
+                                color: var(--ink-soft);
+                                line-height: 1.65;
+                        }
+                        .player {
+                                position: sticky;
+                                position: -webkit-sticky;
+                                /* fallback if sticky is awkward on short screens: also fixed */
+                        }
+                        .player-bar {
+                                position: fixed;
+                                left: 0;
+                                right: 0;
+                                bottom: 0;
+                                z-index: 20;
+                                background: var(--player);
+                                color: var(--player-ink);
+                                padding: 0.7rem 1rem 0.85rem;
+                                box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.18);
+                                font-family:
+                                        "Avenir Next", "Segoe UI",
+                                        "PingFang SC", "Noto Sans SC",
+                                        sans-serif;
+                        }
+                        .player-inner {
+                                max-width: 42rem;
+                                margin: 0 auto;
+                                display: grid;
+                                grid-template-columns: auto 1fr auto;
+                                grid-template-areas:
+                                        "controls time label"
+                                        "seek seek seek";
+                                gap: 0.35rem 0.75rem;
+                                align-items: center;
+                        }
+                        .controls {
+                                grid-area: controls;
+                                display: flex;
+                                gap: 0.3rem;
+                                align-items: center;
+                        }
+                        .controls button {
+                                appearance: none;
+                                border: 0;
+                                background: transparent;
+                                color: var(--player-ink);
+                                width: 2.4rem;
+                                height: 2.4rem;
+                                border-radius: 999px;
+                                cursor: pointer;
+                                font-size: 0.95rem;
+                                line-height: 1;
+                        }
+                        .controls button.play {
+                                background: var(--player-ink);
+                                color: var(--player);
+                                font-weight: 600;
+                                width: 2.6rem;
+                                height: 2.6rem;
+                        }
+                        .controls button:hover {
+                                opacity: 0.88;
+                        }
+                        .controls button:focus-visible {
+                                outline: 2px solid var(--accent);
+                                outline-offset: 2px;
+                        }
+                        .time {
+                                grid-area: time;
+                                font-variant-numeric: tabular-nums;
+                                font-size: 0.8rem;
+                                color: var(--player-muted);
+                                white-space: nowrap;
+                        }
+                        .now-label {
+                                grid-area: label;
+                                font-size: 0.78rem;
+                                color: var(--player-muted);
+                                text-align: right;
+                                white-space: nowrap;
+                        }
+                        .seek {
+                                grid-area: seek;
+                                width: 100%;
+                                accent-color: #e2c48a;
+                                height: 0.35rem;
+                                cursor: pointer;
+                        }
+                        audio {
+                                display: none;
+                        }
+                        @media (max-width: 640px) {
+                                body {
+                                        font-size: 18px;
+                                }
+                                h1.seg-en {
+                                        font-size: 1.65rem;
+                                }
+                                .player-inner {
+                                        grid-template-columns: auto 1fr;
+                                        grid-template-areas:
+                                                "controls label"
+                                                "time time"
+                                                "seek seek";
+                                }
+                                .now-label {
+                                        text-align: left;
+                                }
+                        }
+                </style>
+        </head>
+        <body>
+                <div class="wrap">
+                        <p class="meta">
+                                <span>George Strakhov</span>
+                                <span>2026年8月21日</span>
+                                <a
+                                        href="https://essays.georgestrakhov.com/weird/"
+                                        target="_blank"
+                                        rel="noopener"
+                                        >阅读原文</a
+                                >
+                        </p>
+                        <p class="lead">
+                                全文英文朗读，播放时会高亮并滚到当前英文段落。点击某一段即可从该段开始听。
+                        </p>
+                        <article
+                                class="seg"
+                                data-index="0"
+                                data-start="0.0"
+                                id="s-1"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 1 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">1</div>
+                                <div class="seg-body">
+                                        <h1 class="seg-en">
+                                                The Future Belongs To The Weird
+                                        </h1>
+                                        <p class="seg-zh">未来属于怪人</p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="1"
+                                data-start="2.928"
+                                id="s-2"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 2 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">2</div>
+                                <div class="seg-body">
+                                        <p class="seg-en seg-sub">
+                                                or the gospel for those out of
+                                                distribution
+                                        </p>
+                                        <p class="seg-zh">
+                                                或曰：写给那些落在分布之外的人的福音
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="2"
+                                data-start="6.288"
+                                id="s-3"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 3 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">3</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                If you were born in pre-modern
+                                                times, the last thing you wanted
+                                                to be was weird. Because the
+                                                most likely outcome of being
+                                                weird was dying an untimely and
+                                                painful death. Unusually weak?
+                                                They will not want to feed you.
+                                                Unusually strong? They will send
+                                                you to fight an impossible war.
+                                                Unusually clever? They will
+                                                accuse you of witchcraft and
+                                                burn you at the stake. Yes,
+                                                there were some exceptions (for
+                                                example, &quot;freaks&quot; kept
+                                                as curiosities by the kings),
+                                                but the general rule for the
+                                                vast majority of the population
+                                                was: don&#x27;t be weird, or get
+                                                killed.
+                                        </p>
+                                        <p class="seg-zh">
+                                                如果你出生在前现代，你最不想成为的就是怪人。因为当怪人最可能的下场，是不合时宜、而且痛苦地死去。出奇地弱？他们不会愿意养活你。出奇地强？他们会把你送去打一场必败的战争。出奇地聪明？他们会指控你行巫术，把你绑上火刑柱烧掉。当然也有例外（比如被国王当成奇珍豢养的「怪胎」），但对绝大多数人来说，总规则就是：别当怪人，否则就等着被杀。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="3"
+                                data-start="40.2"
+                                id="s-4"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 4 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">4</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                The European pre-modernity was
+                                                not unique in this way. Every
+                                                age and culture seemed to find
+                                                its own way of punishing those
+                                                who had an uncontrolled tendency
+                                                to look or behave out of
+                                                distribution. Thus trying your
+                                                best to blend in, concealing
+                                                your spiky sides, behaving in
+                                                predictably average ways and
+                                                staying &quot;on rails&quot;
+                                                used to be the most rational
+                                                life strategy for the vast
+                                                majority of people who have ever
+                                                lived.
+                                        </p>
+                                        <p class="seg-zh">
+                                                欧洲的前现代并不是特例。每个时代、每种文化，似乎都会找到自己的办法，去惩罚那些外表或行为不受控制地偏离常态分布的人。因此，尽全力融入人群、藏起自己棱角分明的一面、以可预期的平庸方式行事、待在「轨道」上，曾经是绝大多数曾经活过的人最理性的人生策略。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="4"
+                                data-start="64.872"
+                                id="s-5"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 5 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">5</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                To be fair, most cultures also
+                                                developed deliberate valves and
+                                                institutional escape hatches for
+                                                excess weirdness. These valves
+                                                could be broadly categorized
+                                                into 3 types: temporal, spatial
+                                                and role-based. Temporal ones
+                                                were restricted to certain times
+                                                of the year: for example, during
+                                                the Dionysian orgies the usual
+                                                societal rails and expectations
+                                                were suspended. Then the spatial
+                                                valves were about the designated
+                                                areas where you could escape the
+                                                system: bugger off into the
+                                                wilderness or sail to the New
+                                                World and do what you want.
+                                                Temporal and spatial escape
+                                                hatches can often be combined
+                                                for maximum containment: Burning
+                                                Man is both a time and a place.
+                                                And then there were role-based
+                                                escape hatches: the village
+                                                idiot, the king&#x27;s jester,
+                                                untouchable castes or certain
+                                                kinds of monks. If you needed to
+                                                only escape the system
+                                                occasionally - go knock yourself
+                                                out at a festival. If you were
+                                                not ready to comply with the
+                                                societal rails on a permanent
+                                                basis - become a hermit. Or a
+                                                pirate. Or run away with the
+                                                circus. Or go found a new colony
+                                                (because in those wild and
+                                                beautiful days the frontier was
+                                                still endless and order-abiding
+                                                societal enclaves were still an
+                                                exception in the vast, scary,
+                                                free-for-all dance of mother
+                                                nature). Staying normal was
+                                                expected, and rational. Escaping
+                                                the system was rare and
+                                                dangerous and irrational, but
+                                                possible and somewhat accepted.
+                                        </p>
+                                        <p class="seg-zh">
+                                                公平地说，大多数文化也发展出了一些专门的阀门和制度性逃生口，用来释放过剩的怪异。这些阀门大致可分成三类：时间性的、空间性的，以及角色性的。时间性的被限制在一年中的某些时段：比如在酒神节的狂欢里，平时的社会轨道和期待会被暂时搁置。空间性的阀门，则是指定你可以逃离体系的区域：遁入荒野，或远航到新世界，随你怎么做。时间性和空间性的逃生口常常可以叠在一起，以达到最大程度的收容：火人节既是一段时间，也是一个地点。此外还有基于角色的逃生口：村里的傻子、国王的弄臣、不可接触的种姓，或某类修士。如果你只是偶尔需要逃离体系——去节日里尽情放纵就好。如果你无法长期服从社会的轨道——就去当隐士。或者当海盗。或者跟着马戏团跑掉。或者去建立一块新殖民地（因为在那些狂野而美丽的日子里，边疆似乎无穷无尽，守秩序的社会飞地，在大自然那场辽阔、可怕、谁都可以加入的舞蹈里，仍只是例外）。保持正常，是被期待的，也是理性的。逃离体系既罕见、危险又不理性，但有可能，也多少被接受。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="5"
+                                data-start="147.384"
+                                id="s-6"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 6 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">6</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                But slowly, and then suddenly,
+                                                the frontier shrank, the
+                                                industrial models of production
+                                                and education marched across the
+                                                Earth, and the situation changed
+                                                for the weird ones. In some ways
+                                                it got better, obviously: these
+                                                days almost nobody gets
+                                                literally burned at the stake
+                                                for being too clever or
+                                                contrarian (though recent
+                                                outbursts of cancel culture got
+                                                suspiciously close to the ways
+                                                of the Inquisition). Overall,
+                                                it&#x27;s fair to say that the
+                                                majority of the population is
+                                                not facing the &quot;don&#x27;t
+                                                be weird or die&quot; dilemma.
+                                        </p>
+                                        <p class="seg-zh">
+                                                可是，缓慢地，然后又突然地，边疆收缩了，工业化的生产和教育模式踏遍地球，怪人的处境也变了。在某些方面显然变好了：如今几乎不会再有人因为太聪明或太唱反调，就被真的绑上火刑柱烧死（尽管近来几轮取消文化的爆发，可疑地接近了宗教裁判所的做派）。总体而言，可以说大多数人已不必面对「不当怪人，否则去死」的两难。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="6"
+                                data-start="178.896"
+                                id="s-7"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 7 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">7</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                Yet in other ways, the rails
+                                                also got stronger and the escape
+                                                hatches fewer. Skip college and
+                                                your chances of getting past the
+                                                automated CV filter are
+                                                vanishingly small. Ruin your
+                                                score with Meta and good luck
+                                                ever really escaping the
+                                                shadowban, no matter which
+                                                country you try to reconnect
+                                                from. Global institutions,
+                                                global databases, global
+                                                algorithms, global castaways.
+                                                It&#x27;s a lot harder these
+                                                days to just &quot;set sail to
+                                                America and start a new
+                                                life&quot;.
+                                        </p>
+                                        <p class="seg-zh">
+                                                可在另一些方面，轨道也更硬了，逃生口更少了。跳过大学，你通过自动简历筛选的机会便微乎其微。在
+                                                Meta
+                                                上把评分搞砸，无论你想从哪个国家重新连上，恐怕都很难真正逃出影子封禁。全球性的机构、全球性的数据库、全球性的算法、全球性的弃儿。如今想「扬帆去美洲，开始新生活」，要难得多。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="7"
+                                data-start="208.08"
+                                id="s-8"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 8 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">8</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                But I don&#x27;t want to talk
+                                                about the &quot;evil
+                                                system&quot; here, for that has
+                                                been talked about enough. Let us
+                                                instead talk about how and why
+                                                &quot;the system&quot; used to
+                                                work and why its days may be
+                                                numbered.
+                                        </p>
+                                        <p class="seg-zh">
+                                                但我不想在这里谈论那个「邪恶的体系」，因为那已经被谈得够多了。让我们反过来谈谈，「体系」曾经如何运作、为何如此运作，以及为什么它的日子可能已经屈指可数。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="8"
+                                data-start="219.24"
+                                id="s-9"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 9 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">9</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                Before we speculate how the
+                                                system may end, we have to try
+                                                and understand how it began and
+                                                what keeps it going. So why was
+                                                it good to be normal in the
+                                                first place?
+                                        </p>
+                                        <p class="seg-zh">
+                                                在我们推测体系可能如何终结之前，得先试着理解它是如何开始的，又是什么让它继续运转。那么，当初做正常人，到底好在哪里？
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="9"
+                                data-start="229.752"
+                                id="s-10"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 10 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">10</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                Humans, like all life, are
+                                                engaged in a constant (and
+                                                ultimately hopeless) battle
+                                                against the forces of chaos and
+                                                confusion (a.k.a. the second law
+                                                of thermodynamics). Evolution
+                                                equipped her warrior children
+                                                with various weapons. The hydra
+                                                can regenerate. The virus can
+                                                use other bodies to propagate
+                                                its patterns. Our weapons of
+                                                choice have been intellect and
+                                                institutions. Intellect allows
+                                                us to identify existing patterns
+                                                in the environment and use them
+                                                to our advantage. Institutions
+                                                allow us to effectively pool our
+                                                individual agencies to propagate
+                                                our own patterns across space
+                                                and time. The main thing that
+                                                you build institutions from is
+                                                other humans. And so for other
+                                                humans to be an effective
+                                                building material, they need to
+                                                be predictable and
+                                                interchangeable: what you can
+                                                predict - you can control. What
+                                                you can predict - you can rely
+                                                on and build from. The more
+                                                reliable a component a human is
+                                                - the easier it is to use them
+                                                as a cog, a building block in an
+                                                organisation (an army, a
+                                                factory, a company, a church, a
+                                                country). If someone is trying
+                                                to build and scale an effective
+                                                institution, a system that is
+                                                complex but reliable - they
+                                                don&#x27;t want their components
+                                                to be too weird. The complexity
+                                                of the system should emerge from
+                                                its overall design, but its
+                                                reliability can only come from
+                                                the simplicity and
+                                                predictability of the
+                                                components. At least this is
+                                                what you tend to believe if your
+                                                intuition about building comes
+                                                from building houses out of clay
+                                                bricks. Or if you conceive the
+                                                world as a clock.
+                                        </p>
+                                        <p class="seg-zh">
+                                                人类和所有生命一样，都在与混沌和混乱的力量（也就是热力学第二定律）做一场持续的（且最终毫无胜算的）战斗。进化给她的战士儿女装备了各种武器。九头蛇可以再生。病毒能借用其他身体来传播自己的模式。而我们选择的武器，是智识与制度。智识让我们识别环境中已有的模式，并加以利用。制度让我们有效汇集各自的能动性，把我们自己的模式在空间与时间中传播下去。制度的主要建材，就是其他人。因此，要使其他人成为有效的建材，他们需要可预测、可互换：你能预测的，你就能控制；你能预测的，你就能依赖，并据以建造。一个人作为构件越可靠，就越容易被当成齿轮，当成组织（军队、工厂、公司、教会、国家）里的一块积木来使用。如果有人想建造并扩展一个有效的制度——一个复杂但可靠的系统——他们不会希望构件太怪异。系统的复杂性应从整体设计中涌现，而其可靠性只能来自构件的简单与可预测。至少，如果你对建造的直觉来自用土砖盖房子，或者你把世界想象成一座钟，你往往会这样想。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="10"
+                                data-start="320.184"
+                                id="s-11"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 11 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">11</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                Imagine building a clock - would
+                                                you want your cogs to be spiky?
+                                                Or changing over time? Clearly
+                                                not. And so, as the clock
+                                                mechanism has been the metaphor
+                                                of the world and the dominant
+                                                model for our institutions for
+                                                at least three centuries,
+                                                it&#x27;s no surprise that the
+                                                predictability of components has
+                                                increasingly been the baseline
+                                                measure of their value. You may
+                                                object that science departed
+                                                from the clockwork-like world
+                                                model over a hundred years ago
+                                                in favour of the weird world of
+                                                probabilities. And you would be
+                                                right. The problem is the
+                                                quantum world is too strange,
+                                                too counterintuitive for our
+                                                culture to adopt. It
+                                                doesn&#x27;t match our lego-like
+                                                macro intuitions. You may object
+                                                that modern biology and
+                                                agriculture could also provide a
+                                                compelling alternative to the
+                                                &quot;clockwork&quot; metaphor
+                                                for the builders of societies.
+                                                For example, bioelectric
+                                                experiments are showing that the
+                                                best way to create reliable and
+                                                resilient systems is not to have
+                                                predictable and uniform
+                                                components, but to have
+                                                components capable of learning
+                                                and adapting and communicating
+                                                with each other freely, while
+                                                the larger blueprints and
+                                                environmental constraints and
+                                                incentives provide the overall
+                                                developmental direction. Again
+                                                you would be right. And yet,
+                                                even in the face of such
+                                                overwhelming scientific evidence
+                                                to the contrary, this all seems
+                                                too subtle or too early or too
+                                                far from our everyday
+                                                intuitions, and so we are stuck
+                                                with clock-like institutions.
+                                                For now at least. As long as
+                                                narrowly Newtonian worldview
+                                                persists in pop-culture, most
+                                                builders of societal systems
+                                                will keep thinking in clockwork
+                                                terms. And in clockwork land,
+                                                every single one of your cogs
+                                                better be exactly the way you
+                                                expect it to be. And if one
+                                                breaks or changes - you better
+                                                be able to order a replacement
+                                                that would slot right in (hello,
+                                                industrial education!).
+                                        </p>
+                                        <p class="seg-zh">
+                                                想象你在造一座钟——你会希望齿轮是带刺的吗？或者会随时间改变？显然不会。因此，既然钟表机制至少三个世纪以来都是世界的隐喻，也是我们制度的主导模型，构件的可预测性日益成为衡量其价值的基准，也就不足为奇。你也许会反驳：科学在一百多年前就已经离开了那种发条世界模型，转向了概率的怪异世界。你说得对。问题在于，量子世界对我们的文化来说太奇怪、太违反直觉，无法被接纳。它不符合我们那种乐高式的宏观直觉。你也许还会反驳：现代生物学和农学，也能为社会建构者提供一个有说服力的、不同于「发条」的隐喻。例如，生物电实验表明，要创造可靠而有韧性的系统，靠的并不是可预测、整齐划一的构件，而是能够学习、适应、并彼此自由交流的构件，同时由更大的蓝图、环境约束和激励来提供整体的发展方向。你又说对了。然而，即便有如此压倒性的相反科学证据，这一切看起来仍太微妙、太早，或离我们的日常直觉太远，于是我们还是困在钟表式的制度里。至少目前如此。只要狭隘的牛顿式世界观还在流行文化中延续，大多数社会系统的建造者就会继续用发条的方式思考。而在发条的国度里，你的每一只齿轮都最好分毫不差地符合你的预期。如果有一只坏了或变了——你最好能订到一个可以正好卡进去的替换件（工业教育，你好！）。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="11"
+                                data-start="428.352"
+                                id="s-12"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 12 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">12</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                To summarize: from the
+                                                beginnings of history to the
+                                                present day being weird has been
+                                                a risky and mostly unprofitable
+                                                business. In the early stages of
+                                                our fight against chaos this
+                                                preference for predictability
+                                                was necessary: too much
+                                                individual weirdness would get
+                                                the whole society extinct. So
+                                                weirdness had to be discouraged.
+                                                The exact way in which being
+                                                weird was punished changed over
+                                                time and the escape hatches
+                                                available differed. But the
+                                                overall direction has been
+                                                steady and the mechanical
+                                                clockwork obsession of the past
+                                                few centuries has not made being
+                                                weird any more profitable or
+                                                rational than before.
+                                                Statistically speaking, life
+                                                used to favour the average and
+                                                it continues to favour the
+                                                average in the present day.
+                                        </p>
+                                        <p class="seg-zh">
+                                                概括一下：从历史之初直到今天，当怪人一直是桩冒险、而且大多无利可图的买卖。在我们对抗混沌的早期，这种对可预测性的偏好是必要的：个体太过怪异，整个社会就会灭绝。所以怪异必须被劝阻。惩罚怪异的具体方式随时间而变，可用的逃生口也各不相同。但总体方向始终稳定，过去几个世纪对机械发条的痴迷，也并没有让当怪人变得更有利可图或更理性。从统计上说，生活曾经偏爱平庸，时至今日也仍然偏爱平庸。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="12"
+                                data-start="471.264"
+                                id="s-13"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 13 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">13</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                Now on to the good news. I
+                                                don&#x27;t think the
+                                                &quot;normal == good&quot;
+                                                status quo will be the case for
+                                                much longer. Yes, this is my
+                                                gospel for the misfits, the
+                                                weirdos and the
+                                                out-of-distribution ones, for
+                                                theirs is the unimaginable
+                                                future we are about to enter.
+                                        </p>
+                                        <p class="seg-zh">
+                                                现在来说好消息。我不认为「正常即好」的现状还会维持很久。是的，这就是我写给不合群者、怪人，以及那些落在分布之外的人的福音，因为即将到来的、难以想象的未来，是属于他们的。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="13"
+                                data-start="487.44"
+                                id="s-14"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 14 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">14</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                My argument at its core is
+                                                simple:
+                                        </p>
+                                        <p class="seg-zh">
+                                                我的论点，核心其实很简单：
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="14"
+                                data-start="490.704"
+                                id="s-15"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 15 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">15</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                1. Being normal (or at least
+                                                suppressing your inner weirdness
+                                                enough to appear normal to
+                                                others) used to be a good
+                                                strategy for most people because
+                                                being normal == being
+                                                predictable == being useful in
+                                                the context of larger structures
+                                                of society. The value of being
+                                                predictable and therefore the
+                                                incentives to be predictable
+                                                were much higher for the
+                                                majority of people than the
+                                                value of being strange. The risk
+                                                / reward calculus of being
+                                                strange was not worth it. It
+                                                only made sense to be strange
+                                                for those who simply
+                                                couldn&#x27;t help being
+                                                strange, no matter the cost.
+                                        </p>
+                                        <p class="seg-zh">
+                                                1.
+                                                做正常人（或至少把内在的怪异压制到在别人眼里显得正常）曾经对大多数人是好策略，因为正常
+                                                = 可预测 =
+                                                在更大的社会结构中有用。对大多数人而言，可预测的价值，以及因此产生的「要可预测」的激励，远高于变得奇怪的价值。当怪人的风险收益账算下来并不划算。只有那些无论代价如何都无法不怪异的人，当怪人才说得通。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="15"
+                                data-start="525.408"
+                                id="s-16"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 16 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">16</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                2. But with AI (disembodied in
+                                                software and embodied in
+                                                robots), the relative value of
+                                                being normal and predictable is
+                                                rapidly evaporating. If you can
+                                                be predicted, you can be modeled
+                                                and automated away. You
+                                                can&#x27;t out-cog a robot any
+                                                more than you can outwork one.
+                                                Robots will soon be able to
+                                                provide the necessary overall
+                                                stability to the institutions in
+                                                a way that is more reliable and
+                                                cheaper than humans. If your
+                                                value to others is conditioned
+                                                on the fact that you can achieve
+                                                a certain measurable outcome,
+                                                and do it well and do it over
+                                                and over, then you are now
+                                                competing with the price of
+                                                electricity, which is not a good
+                                                thing to compete with. Or in
+                                                (loosely) cybernetic terms: when
+                                                a system is no longer in
+                                                constant danger of being
+                                                overtaken by chaos, the value of
+                                                the individual is proportionate
+                                                to the amount of (unique,
+                                                unexpected) information they add
+                                                to the system.
+                                        </p>
+                                        <p class="seg-zh">
+                                                2.
+                                                但有了人工智能（软件里的无身智能，以及机器人里的具身智能），正常和可预测的相对价值正在迅速蒸发。如果你可以被预测，你就可以被建模，并被自动化掉。你无法在「当齿轮」这件事上胜过机器人，正如你无法在劳动上胜过它。机器人很快就能以比人类更可靠、更廉价的方式，为制度提供必要的整体稳定性。如果你对他人的价值，建立在你能达成某个可测量的结果、而且做得好、并且一遍又一遍地做之上，那你现在就是在和电价竞争——这可不是什么好的竞争对象。或者用（宽松的）控制论的说法：当一个系统不再时刻处于被混沌吞没的危险中，个体的价值就与他们为系统增加的（独特的、出乎意料的）信息量成正比。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="16"
+                                data-start="578.784"
+                                id="s-17"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 17 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">17</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                3. In building, maintaining and
+                                                expanding institutions you need
+                                                more than predictability.
+                                                Occasionally you need to
+                                                leapfrog the current pattern, to
+                                                escape the local maximum, to
+                                                unreasonably jump into the abyss
+                                                or set sail to the west, so that
+                                                you have a tiny but non-zero
+                                                chance of discovering a new and
+                                                better land. So weirdos, the
+                                                people in charge of the
+                                                injection of randomness, have
+                                                always had a role to play.
+                                                It&#x27;s just that being one
+                                                was an unprofitable business for
+                                                most because the optimal ratio
+                                                of weirdos to normies used to be
+                                                small. Now that normies can be
+                                                added to the system at very low
+                                                marginal cost in the form of
+                                                robots - all humans are better
+                                                off playing weirdos.
+                                        </p>
+                                        <p class="seg-zh">
+                                                3.
+                                                在建造、维持和扩展制度时，你需要的不只是可预测性。偶尔，你需要跃过当前的模式，逃离局部最优，不合理地跳入深渊，或向西扬帆，好让你拥有一个微小但非零的机会，去发现一片新的、更好的土地。因此怪人——那些负责注入随机性的人——一直都有角色可演。只是对大多数人来说，当怪人无利可图，因为怪人与常人的最优比例曾经很小。如今常人可以以极低的边际成本、以机器人的形式加入系统——所有人最好都去演怪人。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="17"
+                                data-start="619.968"
+                                id="s-18"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 18 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">18</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                4. When normalcy is being
+                                                rapidly automated, the relative
+                                                value of weirdness is shooting
+                                                upwards. The most valuable thing
+                                                you can contribute to the world
+                                                is no longer the reliability of
+                                                the safe pair of hands but the
+                                                sensitivity, strangeness,
+                                                courage and adaptability of the
+                                                artist. And so, for the first
+                                                time in history, the rational
+                                                strategy for the majority of
+                                                people is to embrace their inner
+                                                weirdness rather than to
+                                                suppress it.
+                                        </p>
+                                        <p class="seg-zh">
+                                                4.
+                                                当常态正在被迅速自动化，怪异的相对价值便扶摇直上。你能贡献给世界的最有价值的东西，不再是那双稳妥之手的可靠，而是艺术家的敏感、奇异、勇气与适应力。于是，历史上第一次，对大多数人而言，理性的策略是拥抱内在的怪异，而不是压制它。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="18"
+                                data-start="646.824"
+                                id="s-19"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 19 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">19</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                Obviously, there is nuance. You
+                                                can take this argument to the
+                                                limit and say that ultimately
+                                                the world is made of only two
+                                                things: Chaos (a.k.a. the vast
+                                                seas of Wolfram&#x27;s
+                                                computational irreducibility,
+                                                a.k.a. pure noise, a.k.a.
+                                                quantum randomness) and Logos
+                                                (the small islands of
+                                                compressible patterns). And AI
+                                                will eventually be better at
+                                                hunting all sorts of patterns in
+                                                all sorts of spaces, so in the
+                                                limit - the only two paths for
+                                                humans are to:
+                                        </p>
+                                        <p class="seg-zh">
+                                                当然，这里仍有细微之处。你可以把这个论点推到极限，说世界归根结底只由两样东西构成：混沌（也就是沃尔夫勒姆所说的计算不可约性的浩瀚之海，也就是纯噪声，也就是量子随机性）与逻各斯（那些可压缩模式的小岛）。而人工智能最终会更擅长在各种空间里猎取各种模式，因此在极限处——人类只剩下两条路：
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="19"
+                                data-start="676.944"
+                                id="s-20"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 20 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">20</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                a) accept our fate of being very
+                                                ineffective and limited pattern
+                                                hunters for pure sport and joy,
+                                                or:
+                                        </p>
+                                        <p class="seg-zh">
+                                                a)
+                                                接受自己的命运：成为非常低效、非常有限的模式猎手，纯粹为了运动与乐趣；或者：
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="20"
+                                data-start="685.032"
+                                id="s-21"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 21 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">21</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                b) accept our fate of being very
+                                                energy-inefficient randomness
+                                                generators
+                                        </p>
+                                        <p class="seg-zh">
+                                                b)
+                                                接受自己的命运：成为非常耗能的随机数发生器
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="21"
+                                data-start="690.552"
+                                id="s-22"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 22 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">22</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                This may indeed be true in the
+                                                limit. But this limit is far
+                                                away. And surrendering agency in
+                                                the face of the ultimate limit
+                                                is not, as far as I&#x27;m
+                                                concerned, an interesting or
+                                                productive line of thinking.
+                                                It&#x27;s the same thing as
+                                                giving up all human activity
+                                                because of the imminent heat
+                                                death of the universe.
+                                                Intellectually sensible (why
+                                                bother fighting the second law
+                                                of thermodynamics if it always
+                                                wins in the end?) but
+                                                pragmatically meaningless (the
+                                                fact that the game will end and
+                                                the winner is known doesn&#x27;t
+                                                automatically render the process
+                                                of playing categorically
+                                                uninteresting or devoid of joy
+                                                or value - we can choose to play
+                                                not to win, but to keep the play
+                                                going, for as long as we can).
+                                                Death awaits us all, and yet
+                                                today we are miraculously alive
+                                                and we have the agency to choose
+                                                to live interestingly and with
+                                                gusto. We can focus on the vast
+                                                and valuable future between
+                                                today and the ultimate limit.
+                                                The future that is upon us is
+                                                the future that belongs to the
+                                                weird.
+                                        </p>
+                                        <p class="seg-zh">
+                                                在极限处，这或许真是如此。但这个极限还很遥远。而面对终极极限就放弃能动性，在我看来，并不是一条有趣或有成效的思路。这就像因为宇宙终将热寂，就放弃一切人类活动。理智上说得通（既然总是斗不过热力学第二定律，何必费力？），但在实践上毫无意义（游戏终会结束、胜者已知，并不自动让玩的过程变得全然无趣或没有价值——我们可以选择不是为了赢而玩，而是为了让游戏继续下去，能持续多久就持续多久）。死亡在等着我们所有人，但今天我们奇迹般地活着，并且有能动性去选择活得有趣、活得兴致勃勃。我们可以把目光放在今天与终极极限之间那片辽阔而宝贵的未来。正在到来的未来，就是属于怪人的未来。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="22"
+                                data-start="748.968"
+                                id="s-23"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 23 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">23</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                What will have to change in the
+                                                world where a person&#x27;s
+                                                weirdness is the key component
+                                                of their value? Pretty much
+                                                everything. But for now let me
+                                                highlight a couple of things:
+                                        </p>
+                                        <p class="seg-zh">
+                                                在一个以人的怪异为其价值关键组成部分的世界里，什么必须改变？几乎所有事情。但眼下，让我先强调几点：
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="23"
+                                data-start="759.408"
+                                id="s-24"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 24 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">24</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                1. Education. Our systems of
+                                                education have been built to
+                                                bang the weirdness out of our
+                                                younglings - to get them into
+                                                cog-shapes. To make them uniform
+                                                and predictable and therefore
+                                                useful. But now that predictable
+                                                and uniform is the enemy of
+                                                usefulness - what would
+                                                education look like? How do you
+                                                bring up children in a way that
+                                                maximizes their in-built
+                                                strangeness and spikiness
+                                                without turning them into
+                                                monsters? This second half is
+                                                important. Because maximizing
+                                                spikiness in an unwise way can
+                                                easily lead to disaster.
+                                                Weirdness without the
+                                                adaptability, weirdness without
+                                                tolerance, without tools to
+                                                manage it, without a sufficient
+                                                amount of common ground to make
+                                                communication and empathy and
+                                                communion possible - this kind
+                                                of weirdness is clearly as
+                                                disastrous as the totalitarian
+                                                dictate of normalcy. Another
+                                                danger of the education
+                                                redesigned to maximize
+                                                self-determination and spikiness
+                                                is that it can lead to early
+                                                explosions of character. Future
+                                                freedom is clearly dependent on
+                                                developmental constraints.
+                                                Vygotsky&#x27;s scaffolding is
+                                                more necessary if we are raising
+                                                spiky people. It just should be
+                                                constructed with the recognition
+                                                of the individual&#x27;s
+                                                potentialities and should be
+                                                gradually removed so that it
+                                                doesn&#x27;t become a crutch or
+                                                a cage.
+                                        </p>
+                                        <p class="seg-zh">
+                                                1.
+                                                教育。我们的教育体系一直被用来把怪异从年轻人身上敲掉——好把他们敲成齿轮的形状。让他们整齐、可预测，因而有用。可现在，可预测和整齐划一成了有用的敌人——教育又该是什么样子？你怎样抚养孩子，才能最大限度地发扬他们与生俱来的奇异与棱角，又不把他们变成怪物？后半句很重要。因为以不明智的方式最大化棱角，很容易导向灾难。没有适应力的怪异，没有宽容的怪异，没有管理它的工具，没有足以让交流、共情与共同体成为可能的共同基础——这种怪异，显然和常态的极权独裁一样灾难性。还有一种危险是：为最大化自我决定和棱角而重新设计的教育，可能导致人格过早地爆发。未来的自由显然依赖于发展过程中的约束。如果我们要培养棱角分明的人，维果茨基的脚手架就更加必要。只是它应当在承认个体潜能的前提下被搭建，并逐渐撤去，以免变成拐杖或牢笼。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="24"
+                                data-start="834.096"
+                                id="s-25"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 25 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">25</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                2. Community. Spiky people will
+                                                by definition have less common
+                                                ground. Which could lead to
+                                                further worsening of the
+                                                loneliness epidemic and
+                                                ultimately to extinction. There
+                                                are a few ways we can solve for
+                                                this. We could try to put more
+                                                effort into bringing similarly
+                                                spiky people together - better
+                                                discovery infrastructure and
+                                                organisation for subcultures,
+                                                interest groups etc. This is
+                                                what the early internet did for
+                                                a lot of geeks and weirdos and
+                                                boy, was it beautiful to finally
+                                                find &quot;your tribe&quot; for
+                                                the first time. But restricting
+                                                community to in-group
+                                                connections is not enough. As
+                                                long as we share one planet and
+                                                one set of resources, more
+                                                spikiness will need to be
+                                                counterbalanced by more
+                                                cross-pollination. We will need
+                                                to find ways to grow people who
+                                                are less alike, and at the same
+                                                time more interested in each
+                                                other.
+                                        </p>
+                                        <p class="seg-zh">
+                                                2.
+                                                共同体。棱角分明的人，按定义会有更少的共同基础。这可能导致孤独流行病进一步恶化，最终走向灭绝。我们有几种办法来应对。我们可以更努力地把相似地棱角分明的人聚在一起——为亚文化、兴趣团体等提供更好的发现基础设施和组织。早期互联网就是这样成就了一大批极客和怪人；天哪，第一次找到「自己的部落」，是多么美好。但把共同体限制在圈内连接是不够的。只要我们还共享一个星球、一套资源，更多的棱角就必须用更多的交叉授粉来平衡。我们需要找到办法，培养彼此不那么相像、同时又对彼此更感兴趣的人。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="25"
+                                data-start="882.864"
+                                id="s-26"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 26 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">26</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                3. Economy. For the majority of
+                                                people, our economy is not very
+                                                good at rewarding failure. And
+                                                yet weird people will need to do
+                                                more weird things. And weird
+                                                things are less likely to
+                                                succeed. UBI may or may not be
+                                                the answer. Academia provides an
+                                                early reference: the whole idea
+                                                of tenured professorship is that
+                                                guaranteeing employment without
+                                                the pressure to teach or publish
+                                                or hunt for grants should
+                                                encourage scientists to pursue
+                                                more risky research paths and
+                                                more long-term projects that may
+                                                or may not pay off. And yet the
+                                                evidence on whether this
+                                                actually works is not as strong
+                                                as you&#x27;d hope for. Simply
+                                                removing the pressure is likely
+                                                not enough, even for the very
+                                                selected group of intellectually
+                                                spiky and self-motivated people.
+                                                So we will need to find ways of
+                                                proactively incentivising and
+                                                rewarding the more risky,
+                                                blue-sky and long-term human
+                                                endeavours in the post-normal
+                                                economy. Otherwise a simple
+                                                lifting of pressure in the form
+                                                of UBI could easily lead to
+                                                mostly &quot;dead wood&quot;.
+                                        </p>
+                                        <p class="seg-zh">
+                                                3.
+                                                经济。对大多数人来说，我们的经济并不擅长奖励失败。可怪人将需要做更多怪异的事。而怪异的事更不太可能成功。全民基本收入（UBI）也许是答案，也许不是。学术界提供了一个早期参照：终身教职的整套理念是，在没有教学、发表或申请经费压力的前提下保障工作，应当鼓励科学家走上更冒险的研究路径，以及那些成败未卜的长期项目。然而，关于这是否真的有效，证据并不如你希望的那样有力。仅仅撤去压力，很可能还不够，即便对象是经过严格筛选、智识上棱角分明且自我驱动的那群人。因此在后常态经济中，我们需要找到办法，主动激励并奖励那些更冒险、更天马行空、更长期的人类事业。否则，仅以全民基本收入的形式解除压力，很容易导致大部分人变成「枯木」。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="26"
+                                data-start="944.256"
+                                id="s-27"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 27 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">27</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                The world of the weird is not
+                                                destined to be wonderful. But we
+                                                have a chance. And the
+                                                transition to it will
+                                                undoubtedly be painful, and will
+                                                take a few generations. But a
+                                                few generations is a very short
+                                                time in the grand picture of
+                                                history.
+                                        </p>
+                                        <p class="seg-zh">
+                                                怪人的世界并非注定美好。但我们有机会。通往它的过渡无疑会是痛苦的，并且需要几代人的时间。而几代人，在历史的宏大图景里，只是很短的一段时间。
+                                        </p>
+                                </div>
+                        </article>
+                        <article
+                                class="seg"
+                                data-index="27"
+                                data-start="959.088"
+                                id="s-28"
+                                tabindex="0"
+                                role="button"
+                                aria-label="第 28 段，点击从此处开始播放"
+                        >
+                                <div class="seg-num">28</div>
+                                <div class="seg-body">
+                                        <p class="seg-en">
+                                                For thousands of years leaning
+                                                into your weirdness only made
+                                                sense if you couldn&#x27;t help
+                                                it. For thousands of years our
+                                                societies and economies were
+                                                only possible if the
+                                                overwhelming majority of their
+                                                human members suppressed their
+                                                inner strangeness most of the
+                                                time. Yet, I believe that thanks
+                                                to AI, the days of dominant
+                                                human normalcy are numbered. We
+                                                are now entering the times of
+                                                the strange, where weird-maxxing
+                                                is set to become the rational
+                                                strategy for most humans. I
+                                                humbly suggest you get ready for
+                                                the always-on and ever-present
+                                                Burning Man. Because, whether
+                                                you are ready or not, it&#x27;s
+                                                coming to sweep us all.
+                                        </p>
+                                        <p class="seg-zh">
+                                                几千年来，一头扎进自己的怪异，只有在你别无选择时才说得通。几千年来，我们的社会和经济之所以可能，只是因为其中绝大多数人类成员在大多数时候都压抑着内在的奇异。然而我相信，多亏了人工智能，人类常态主导的日子已经屈指可数。我们正在进入奇异的时代，对大多数人来说，「把怪异拉满」即将成为理性策略。我谦逊地建议你，为那个全天候、无处不在的火人节做好准备。因为无论你准备好与否，它都将来临，把我们所有人席卷而去。
+                                        </p>
+                                </div>
+                        </article>
+                        <p class="foot">
+                                随笔作者 George Strakhov，原发表于
+                                2026年8月21日。朗读使用 Microsoft Edge
+                                神经网络语音 en-US-AndrewNeural，时长 16:34。<br />
+                                若直接打开本页时音频无法播放，可在本文件夹的终端运行
+                                <code>python3 -m http.server 8000</code
+                                >，然后访问
+                                <code>http://localhost:8000/</code>。
+                        </p>
+                </div>
+
+                <div class="player-bar" id="playerBar">
+                        <div class="player-inner">
+                                <div class="controls">
+                                        <button
+                                                type="button"
+                                                id="prevBtn"
+                                                title="上一段"
+                                                aria-label="上一段"
+                                        >
+                                                ‹
+                                        </button>
+                                        <button
+                                                type="button"
+                                                class="play"
+                                                id="playBtn"
+                                                title="播放"
+                                                aria-label="播放"
+                                        >
+                                                ▶
+                                        </button>
+                                        <button
+                                                type="button"
+                                                id="nextBtn"
+                                                title="下一段"
+                                                aria-label="下一段"
+                                        >
+                                                ›
+                                        </button>
+                                </div>
+                                <div class="time">
+                                        <span id="curTime">0:00</span> /
+                                        <span id="durTime">16:34</span>
+                                </div>
+                                <div class="now-label" id="nowLabel">
+                                        第 1 / 28 段
+                                </div>
+                                <input
+                                        class="seek"
+                                        id="seek"
+                                        type="range"
+                                        min="0"
+                                        max="993.744"
+                                        step="0.01"
+                                        value="0"
+                                        aria-label="进度"
+                                />
+                        </div>
+                </div>
+                <audio id="audio" src="full.mp3" preload="metadata"></audio>
+                <script id="segment-data" type="application/json">
+                        [
+                                {
+                                        "id": "01",
+                                        "n": 1,
+                                        "start": 0.0,
+                                        "end": 2.208,
+                                        "en": "The Future Belongs To The Weird",
+                                        "zh": "未来属于怪人"
+                                },
+                                {
+                                        "id": "02",
+                                        "n": 2,
+                                        "start": 2.928,
+                                        "end": 5.568,
+                                        "en": "or the gospel for those out of distribution",
+                                        "zh": "或曰：写给那些落在分布之外的人的福音"
+                                },
+                                {
+                                        "id": "03",
+                                        "n": 3,
+                                        "start": 6.288,
+                                        "end": 39.48,
+                                        "en": "If you were born in pre-modern times, the last thing you wanted to be was weird. Because the most likely outcome of being weird was dying an untimely and painful death. Unusually weak? They will not want to feed you. Unusually strong? They will send you to fight an impossible war. Unusually clever? They will accuse you of witchcraft and burn you at the stake. Yes, there were some exceptions (for example, \"freaks\" kept as curiosities by the kings), but the general rule for the vast majority of the population was: don't be weird, or get killed.",
+                                        "zh": "如果你出生在前现代，你最不想成为的就是怪人。因为当怪人最可能的下场，是不合时宜、而且痛苦地死去。出奇地弱？他们不会愿意养活你。出奇地强？他们会把你送去打一场必败的战争。出奇地聪明？他们会指控你行巫术，把你绑上火刑柱烧掉。当然也有例外（比如被国王当成奇珍豢养的「怪胎」），但对绝大多数人来说，总规则就是：别当怪人，否则就等着被杀。"
+                                },
+                                {
+                                        "id": "04",
+                                        "n": 4,
+                                        "start": 40.2,
+                                        "end": 64.152,
+                                        "en": "The European pre-modernity was not unique in this way. Every age and culture seemed to find its own way of punishing those who had an uncontrolled tendency to look or behave out of distribution. Thus trying your best to blend in, concealing your spiky sides, behaving in predictably average ways and staying \"on rails\" used to be the most rational life strategy for the vast majority of people who have ever lived.",
+                                        "zh": "欧洲的前现代并不是特例。每个时代、每种文化，似乎都会找到自己的办法，去惩罚那些外表或行为不受控制地偏离常态分布的人。因此，尽全力融入人群、藏起自己棱角分明的一面、以可预期的平庸方式行事、待在「轨道」上，曾经是绝大多数曾经活过的人最理性的人生策略。"
+                                },
+                                {
+                                        "id": "05",
+                                        "n": 5,
+                                        "start": 64.872,
+                                        "end": 146.664,
+                                        "en": "To be fair, most cultures also developed deliberate valves and institutional escape hatches for excess weirdness. These valves could be broadly categorized into 3 types: temporal, spatial and role-based. Temporal ones were restricted to certain times of the year: for example, during the Dionysian orgies the usual societal rails and expectations were suspended. Then the spatial valves were about the designated areas where you could escape the system: bugger off into the wilderness or sail to the New World and do what you want. Temporal and spatial escape hatches can often be combined for maximum containment: Burning Man is both a time and a place. And then there were role-based escape hatches: the village idiot, the king's jester, untouchable castes or certain kinds of monks. If you needed to only escape the system occasionally - go knock yourself out at a festival. If you were not ready to comply with the societal rails on a permanent basis - become a hermit. Or a pirate. Or run away with the circus. Or go found a new colony (because in those wild and beautiful days the frontier was still endless and order-abiding societal enclaves were still an exception in the vast, scary, free-for-all dance of mother nature). Staying normal was expected, and rational. Escaping the system was rare and dangerous and irrational, but possible and somewhat accepted.",
+                                        "zh": "公平地说，大多数文化也发展出了一些专门的阀门和制度性逃生口，用来释放过剩的怪异。这些阀门大致可分成三类：时间性的、空间性的，以及角色性的。时间性的被限制在一年中的某些时段：比如在酒神节的狂欢里，平时的社会轨道和期待会被暂时搁置。空间性的阀门，则是指定你可以逃离体系的区域：遁入荒野，或远航到新世界，随你怎么做。时间性和空间性的逃生口常常可以叠在一起，以达到最大程度的收容：火人节既是一段时间，也是一个地点。此外还有基于角色的逃生口：村里的傻子、国王的弄臣、不可接触的种姓，或某类修士。如果你只是偶尔需要逃离体系——去节日里尽情放纵就好。如果你无法长期服从社会的轨道——就去当隐士。或者当海盗。或者跟着马戏团跑掉。或者去建立一块新殖民地（因为在那些狂野而美丽的日子里，边疆似乎无穷无尽，守秩序的社会飞地，在大自然那场辽阔、可怕、谁都可以加入的舞蹈里，仍只是例外）。保持正常，是被期待的，也是理性的。逃离体系既罕见、危险又不理性，但有可能，也多少被接受。"
+                                },
+                                {
+                                        "id": "06",
+                                        "n": 6,
+                                        "start": 147.384,
+                                        "end": 178.176,
+                                        "en": "But slowly, and then suddenly, the frontier shrank, the industrial models of production and education marched across the Earth, and the situation changed for the weird ones. In some ways it got better, obviously: these days almost nobody gets literally burned at the stake for being too clever or contrarian (though recent outbursts of cancel culture got suspiciously close to the ways of the Inquisition). Overall, it's fair to say that the majority of the population is not facing the \"don't be weird or die\" dilemma.",
+                                        "zh": "可是，缓慢地，然后又突然地，边疆收缩了，工业化的生产和教育模式踏遍地球，怪人的处境也变了。在某些方面显然变好了：如今几乎不会再有人因为太聪明或太唱反调，就被真的绑上火刑柱烧死（尽管近来几轮取消文化的爆发，可疑地接近了宗教裁判所的做派）。总体而言，可以说大多数人已不必面对「不当怪人，否则去死」的两难。"
+                                },
+                                {
+                                        "id": "07",
+                                        "n": 7,
+                                        "start": 178.896,
+                                        "end": 207.36,
+                                        "en": "Yet in other ways, the rails also got stronger and the escape hatches fewer. Skip college and your chances of getting past the automated CV filter are vanishingly small. Ruin your score with Meta and good luck ever really escaping the shadowban, no matter which country you try to reconnect from. Global institutions, global databases, global algorithms, global castaways. It's a lot harder these days to just \"set sail to America and start a new life\".",
+                                        "zh": "可在另一些方面，轨道也更硬了，逃生口更少了。跳过大学，你通过自动简历筛选的机会便微乎其微。在 Meta 上把评分搞砸，无论你想从哪个国家重新连上，恐怕都很难真正逃出影子封禁。全球性的机构、全球性的数据库、全球性的算法、全球性的弃儿。如今想「扬帆去美洲，开始新生活」，要难得多。"
+                                },
+                                {
+                                        "id": "08",
+                                        "n": 8,
+                                        "start": 208.08,
+                                        "end": 218.52,
+                                        "en": "But I don't want to talk about the \"evil system\" here, for that has been talked about enough. Let us instead talk about how and why \"the system\" used to work and why its days may be numbered.",
+                                        "zh": "但我不想在这里谈论那个「邪恶的体系」，因为那已经被谈得够多了。让我们反过来谈谈，「体系」曾经如何运作、为何如此运作，以及为什么它的日子可能已经屈指可数。"
+                                },
+                                {
+                                        "id": "09",
+                                        "n": 9,
+                                        "start": 219.24,
+                                        "end": 229.032,
+                                        "en": "Before we speculate how the system may end, we have to try and understand how it began and what keeps it going. So why was it good to be normal in the first place?",
+                                        "zh": "在我们推测体系可能如何终结之前，得先试着理解它是如何开始的，又是什么让它继续运转。那么，当初做正常人，到底好在哪里？"
+                                },
+                                {
+                                        "id": "10",
+                                        "n": 10,
+                                        "start": 229.752,
+                                        "end": 319.464,
+                                        "en": "Humans, like all life, are engaged in a constant (and ultimately hopeless) battle against the forces of chaos and confusion (a.k.a. the second law of thermodynamics). Evolution equipped her warrior children with various weapons. The hydra can regenerate. The virus can use other bodies to propagate its patterns. Our weapons of choice have been intellect and institutions. Intellect allows us to identify existing patterns in the environment and use them to our advantage. Institutions allow us to effectively pool our individual agencies to propagate our own patterns across space and time. The main thing that you build institutions from is other humans. And so for other humans to be an effective building material, they need to be predictable and interchangeable: what you can predict - you can control. What you can predict - you can rely on and build from. The more reliable a component a human is - the easier it is to use them as a cog, a building block in an organisation (an army, a factory, a company, a church, a country). If someone is trying to build and scale an effective institution, a system that is complex but reliable - they don't want their components to be too weird. The complexity of the system should emerge from its overall design, but its reliability can only come from the simplicity and predictability of the components. At least this is what you tend to believe if your intuition about building comes from building houses out of clay bricks. Or if you conceive the world as a clock.",
+                                        "zh": "人类和所有生命一样，都在与混沌和混乱的力量（也就是热力学第二定律）做一场持续的（且最终毫无胜算的）战斗。进化给她的战士儿女装备了各种武器。九头蛇可以再生。病毒能借用其他身体来传播自己的模式。而我们选择的武器，是智识与制度。智识让我们识别环境中已有的模式，并加以利用。制度让我们有效汇集各自的能动性，把我们自己的模式在空间与时间中传播下去。制度的主要建材，就是其他人。因此，要使其他人成为有效的建材，他们需要可预测、可互换：你能预测的，你就能控制；你能预测的，你就能依赖，并据以建造。一个人作为构件越可靠，就越容易被当成齿轮，当成组织（军队、工厂、公司、教会、国家）里的一块积木来使用。如果有人想建造并扩展一个有效的制度——一个复杂但可靠的系统——他们不会希望构件太怪异。系统的复杂性应从整体设计中涌现，而其可靠性只能来自构件的简单与可预测。至少，如果你对建造的直觉来自用土砖盖房子，或者你把世界想象成一座钟，你往往会这样想。"
+                                },
+                                {
+                                        "id": "11",
+                                        "n": 11,
+                                        "start": 320.184,
+                                        "end": 427.632,
+                                        "en": "Imagine building a clock - would you want your cogs to be spiky? Or changing over time? Clearly not. And so, as the clock mechanism has been the metaphor of the world and the dominant model for our institutions for at least three centuries, it's no surprise that the predictability of components has increasingly been the baseline measure of their value. You may object that science departed from the clockwork-like world model over a hundred years ago in favour of the weird world of probabilities. And you would be right. The problem is the quantum world is too strange, too counterintuitive for our culture to adopt. It doesn't match our lego-like macro intuitions. You may object that modern biology and agriculture could also provide a compelling alternative to the \"clockwork\" metaphor for the builders of societies. For example, bioelectric experiments are showing that the best way to create reliable and resilient systems is not to have predictable and uniform components, but to have components capable of learning and adapting and communicating with each other freely, while the larger blueprints and environmental constraints and incentives provide the overall developmental direction. Again you would be right. And yet, even in the face of such overwhelming scientific evidence to the contrary, this all seems too subtle or too early or too far from our everyday intuitions, and so we are stuck with clock-like institutions. For now at least. As long as narrowly Newtonian worldview persists in pop-culture, most builders of societal systems will keep thinking in clockwork terms. And in clockwork land, every single one of your cogs better be exactly the way you expect it to be. And if one breaks or changes - you better be able to order a replacement that would slot right in (hello, industrial education!).",
+                                        "zh": "想象你在造一座钟——你会希望齿轮是带刺的吗？或者会随时间改变？显然不会。因此，既然钟表机制至少三个世纪以来都是世界的隐喻，也是我们制度的主导模型，构件的可预测性日益成为衡量其价值的基准，也就不足为奇。你也许会反驳：科学在一百多年前就已经离开了那种发条世界模型，转向了概率的怪异世界。你说得对。问题在于，量子世界对我们的文化来说太奇怪、太违反直觉，无法被接纳。它不符合我们那种乐高式的宏观直觉。你也许还会反驳：现代生物学和农学，也能为社会建构者提供一个有说服力的、不同于「发条」的隐喻。例如，生物电实验表明，要创造可靠而有韧性的系统，靠的并不是可预测、整齐划一的构件，而是能够学习、适应、并彼此自由交流的构件，同时由更大的蓝图、环境约束和激励来提供整体的发展方向。你又说对了。然而，即便有如此压倒性的相反科学证据，这一切看起来仍太微妙、太早，或离我们的日常直觉太远，于是我们还是困在钟表式的制度里。至少目前如此。只要狭隘的牛顿式世界观还在流行文化中延续，大多数社会系统的建造者就会继续用发条的方式思考。而在发条的国度里，你的每一只齿轮都最好分毫不差地符合你的预期。如果有一只坏了或变了——你最好能订到一个可以正好卡进去的替换件（工业教育，你好！）。"
+                                },
+                                {
+                                        "id": "12",
+                                        "n": 12,
+                                        "start": 428.352,
+                                        "end": 470.544,
+                                        "en": "To summarize: from the beginnings of history to the present day being weird has been a risky and mostly unprofitable business. In the early stages of our fight against chaos this preference for predictability was necessary: too much individual weirdness would get the whole society extinct. So weirdness had to be discouraged. The exact way in which being weird was punished changed over time and the escape hatches available differed. But the overall direction has been steady and the mechanical clockwork obsession of the past few centuries has not made being weird any more profitable or rational than before. Statistically speaking, life used to favour the average and it continues to favour the average in the present day.",
+                                        "zh": "概括一下：从历史之初直到今天，当怪人一直是桩冒险、而且大多无利可图的买卖。在我们对抗混沌的早期，这种对可预测性的偏好是必要的：个体太过怪异，整个社会就会灭绝。所以怪异必须被劝阻。惩罚怪异的具体方式随时间而变，可用的逃生口也各不相同。但总体方向始终稳定，过去几个世纪对机械发条的痴迷，也并没有让当怪人变得更有利可图或更理性。从统计上说，生活曾经偏爱平庸，时至今日也仍然偏爱平庸。"
+                                },
+                                {
+                                        "id": "13",
+                                        "n": 13,
+                                        "start": 471.264,
+                                        "end": 486.72,
+                                        "en": "Now on to the good news. I don't think the \"normal == good\" status quo will be the case for much longer. Yes, this is my gospel for the misfits, the weirdos and the out-of-distribution ones, for theirs is the unimaginable future we are about to enter.",
+                                        "zh": "现在来说好消息。我不认为「正常即好」的现状还会维持很久。是的，这就是我写给不合群者、怪人，以及那些落在分布之外的人的福音，因为即将到来的、难以想象的未来，是属于他们的。"
+                                },
+                                {
+                                        "id": "14",
+                                        "n": 14,
+                                        "start": 487.44,
+                                        "end": 489.984,
+                                        "en": "My argument at its core is simple:",
+                                        "zh": "我的论点，核心其实很简单："
+                                },
+                                {
+                                        "id": "15",
+                                        "n": 15,
+                                        "start": 490.704,
+                                        "end": 524.688,
+                                        "en": "1. Being normal (or at least suppressing your inner weirdness enough to appear normal to others) used to be a good strategy for most people because being normal == being predictable == being useful in the context of larger structures of society. The value of being predictable and therefore the incentives to be predictable were much higher for the majority of people than the value of being strange. The risk / reward calculus of being strange was not worth it. It only made sense to be strange for those who simply couldn't help being strange, no matter the cost.",
+                                        "zh": "1. 做正常人（或至少把内在的怪异压制到在别人眼里显得正常）曾经对大多数人是好策略，因为正常 = 可预测 = 在更大的社会结构中有用。对大多数人而言，可预测的价值，以及因此产生的「要可预测」的激励，远高于变得奇怪的价值。当怪人的风险收益账算下来并不划算。只有那些无论代价如何都无法不怪异的人，当怪人才说得通。"
+                                },
+                                {
+                                        "id": "16",
+                                        "n": 16,
+                                        "start": 525.408,
+                                        "end": 578.064,
+                                        "en": "2. But with AI (disembodied in software and embodied in robots), the relative value of being normal and predictable is rapidly evaporating. If you can be predicted, you can be modeled and automated away. You can't out-cog a robot any more than you can outwork one. Robots will soon be able to provide the necessary overall stability to the institutions in a way that is more reliable and cheaper than humans. If your value to others is conditioned on the fact that you can achieve a certain measurable outcome, and do it well and do it over and over, then you are now competing with the price of electricity, which is not a good thing to compete with. Or in (loosely) cybernetic terms: when a system is no longer in constant danger of being overtaken by chaos, the value of the individual is proportionate to the amount of (unique, unexpected) information they add to the system.",
+                                        "zh": "2. 但有了人工智能（软件里的无身智能，以及机器人里的具身智能），正常和可预测的相对价值正在迅速蒸发。如果你可以被预测，你就可以被建模，并被自动化掉。你无法在「当齿轮」这件事上胜过机器人，正如你无法在劳动上胜过它。机器人很快就能以比人类更可靠、更廉价的方式，为制度提供必要的整体稳定性。如果你对他人的价值，建立在你能达成某个可测量的结果、而且做得好、并且一遍又一遍地做之上，那你现在就是在和电价竞争——这可不是什么好的竞争对象。或者用（宽松的）控制论的说法：当一个系统不再时刻处于被混沌吞没的危险中，个体的价值就与他们为系统增加的（独特的、出乎意料的）信息量成正比。"
+                                },
+                                {
+                                        "id": "17",
+                                        "n": 17,
+                                        "start": 578.784,
+                                        "end": 619.248,
+                                        "en": "3. In building, maintaining and expanding institutions you need more than predictability. Occasionally you need to leapfrog the current pattern, to escape the local maximum, to unreasonably jump into the abyss or set sail to the west, so that you have a tiny but non-zero chance of discovering a new and better land. So weirdos, the people in charge of the injection of randomness, have always had a role to play. It's just that being one was an unprofitable business for most because the optimal ratio of weirdos to normies used to be small. Now that normies can be added to the system at very low marginal cost in the form of robots - all humans are better off playing weirdos.",
+                                        "zh": "3. 在建造、维持和扩展制度时，你需要的不只是可预测性。偶尔，你需要跃过当前的模式，逃离局部最优，不合理地跳入深渊，或向西扬帆，好让你拥有一个微小但非零的机会，去发现一片新的、更好的土地。因此怪人——那些负责注入随机性的人——一直都有角色可演。只是对大多数人来说，当怪人无利可图，因为怪人与常人的最优比例曾经很小。如今常人可以以极低的边际成本、以机器人的形式加入系统——所有人最好都去演怪人。"
+                                },
+                                {
+                                        "id": "18",
+                                        "n": 18,
+                                        "start": 619.968,
+                                        "end": 646.104,
+                                        "en": "4. When normalcy is being rapidly automated, the relative value of weirdness is shooting upwards. The most valuable thing you can contribute to the world is no longer the reliability of the safe pair of hands but the sensitivity, strangeness, courage and adaptability of the artist. And so, for the first time in history, the rational strategy for the majority of people is to embrace their inner weirdness rather than to suppress it.",
+                                        "zh": "4. 当常态正在被迅速自动化，怪异的相对价值便扶摇直上。你能贡献给世界的最有价值的东西，不再是那双稳妥之手的可靠，而是艺术家的敏感、奇异、勇气与适应力。于是，历史上第一次，对大多数人而言，理性的策略是拥抱内在的怪异，而不是压制它。"
+                                },
+                                {
+                                        "id": "19",
+                                        "n": 19,
+                                        "start": 646.824,
+                                        "end": 676.224,
+                                        "en": "Obviously, there is nuance. You can take this argument to the limit and say that ultimately the world is made of only two things: Chaos (a.k.a. the vast seas of Wolfram's computational irreducibility, a.k.a. pure noise, a.k.a. quantum randomness) and Logos (the small islands of compressible patterns). And AI will eventually be better at hunting all sorts of patterns in all sorts of spaces, so in the limit - the only two paths for humans are to:",
+                                        "zh": "当然，这里仍有细微之处。你可以把这个论点推到极限，说世界归根结底只由两样东西构成：混沌（也就是沃尔夫勒姆所说的计算不可约性的浩瀚之海，也就是纯噪声，也就是量子随机性）与逻各斯（那些可压缩模式的小岛）。而人工智能最终会更擅长在各种空间里猎取各种模式，因此在极限处——人类只剩下两条路："
+                                },
+                                {
+                                        "id": "20",
+                                        "n": 20,
+                                        "start": 676.944,
+                                        "end": 684.312,
+                                        "en": "a) accept our fate of being very ineffective and limited pattern hunters for pure sport and joy, or:",
+                                        "zh": "a) 接受自己的命运：成为非常低效、非常有限的模式猎手，纯粹为了运动与乐趣；或者："
+                                },
+                                {
+                                        "id": "21",
+                                        "n": 21,
+                                        "start": 685.032,
+                                        "end": 689.832,
+                                        "en": "b) accept our fate of being very energy-inefficient randomness generators",
+                                        "zh": "b) 接受自己的命运：成为非常耗能的随机数发生器"
+                                },
+                                {
+                                        "id": "22",
+                                        "n": 22,
+                                        "start": 690.552,
+                                        "end": 748.248,
+                                        "en": "This may indeed be true in the limit. But this limit is far away. And surrendering agency in the face of the ultimate limit is not, as far as I'm concerned, an interesting or productive line of thinking. It's the same thing as giving up all human activity because of the imminent heat death of the universe. Intellectually sensible (why bother fighting the second law of thermodynamics if it always wins in the end?) but pragmatically meaningless (the fact that the game will end and the winner is known doesn't automatically render the process of playing categorically uninteresting or devoid of joy or value - we can choose to play not to win, but to keep the play going, for as long as we can). Death awaits us all, and yet today we are miraculously alive and we have the agency to choose to live interestingly and with gusto. We can focus on the vast and valuable future between today and the ultimate limit. The future that is upon us is the future that belongs to the weird.",
+                                        "zh": "在极限处，这或许真是如此。但这个极限还很遥远。而面对终极极限就放弃能动性，在我看来，并不是一条有趣或有成效的思路。这就像因为宇宙终将热寂，就放弃一切人类活动。理智上说得通（既然总是斗不过热力学第二定律，何必费力？），但在实践上毫无意义（游戏终会结束、胜者已知，并不自动让玩的过程变得全然无趣或没有价值——我们可以选择不是为了赢而玩，而是为了让游戏继续下去，能持续多久就持续多久）。死亡在等着我们所有人，但今天我们奇迹般地活着，并且有能动性去选择活得有趣、活得兴致勃勃。我们可以把目光放在今天与终极极限之间那片辽阔而宝贵的未来。正在到来的未来，就是属于怪人的未来。"
+                                },
+                                {
+                                        "id": "23",
+                                        "n": 23,
+                                        "start": 748.968,
+                                        "end": 758.688,
+                                        "en": "What will have to change in the world where a person's weirdness is the key component of their value? Pretty much everything. But for now let me highlight a couple of things:",
+                                        "zh": "在一个以人的怪异为其价值关键组成部分的世界里，什么必须改变？几乎所有事情。但眼下，让我先强调几点："
+                                },
+                                {
+                                        "id": "24",
+                                        "n": 24,
+                                        "start": 759.408,
+                                        "end": 833.376,
+                                        "en": "1. Education. Our systems of education have been built to bang the weirdness out of our younglings - to get them into cog-shapes. To make them uniform and predictable and therefore useful. But now that predictable and uniform is the enemy of usefulness - what would education look like? How do you bring up children in a way that maximizes their in-built strangeness and spikiness without turning them into monsters? This second half is important. Because maximizing spikiness in an unwise way can easily lead to disaster. Weirdness without the adaptability, weirdness without tolerance, without tools to manage it, without a sufficient amount of common ground to make communication and empathy and communion possible - this kind of weirdness is clearly as disastrous as the totalitarian dictate of normalcy. Another danger of the education redesigned to maximize self-determination and spikiness is that it can lead to early explosions of character. Future freedom is clearly dependent on developmental constraints. Vygotsky's scaffolding is more necessary if we are raising spiky people. It just should be constructed with the recognition of the individual's potentialities and should be gradually removed so that it doesn't become a crutch or a cage.",
+                                        "zh": "1. 教育。我们的教育体系一直被用来把怪异从年轻人身上敲掉——好把他们敲成齿轮的形状。让他们整齐、可预测，因而有用。可现在，可预测和整齐划一成了有用的敌人——教育又该是什么样子？你怎样抚养孩子，才能最大限度地发扬他们与生俱来的奇异与棱角，又不把他们变成怪物？后半句很重要。因为以不明智的方式最大化棱角，很容易导向灾难。没有适应力的怪异，没有宽容的怪异，没有管理它的工具，没有足以让交流、共情与共同体成为可能的共同基础——这种怪异，显然和常态的极权独裁一样灾难性。还有一种危险是：为最大化自我决定和棱角而重新设计的教育，可能导致人格过早地爆发。未来的自由显然依赖于发展过程中的约束。如果我们要培养棱角分明的人，维果茨基的脚手架就更加必要。只是它应当在承认个体潜能的前提下被搭建，并逐渐撤去，以免变成拐杖或牢笼。"
+                                },
+                                {
+                                        "id": "25",
+                                        "n": 25,
+                                        "start": 834.096,
+                                        "end": 882.144,
+                                        "en": "2. Community. Spiky people will by definition have less common ground. Which could lead to further worsening of the loneliness epidemic and ultimately to extinction. There are a few ways we can solve for this. We could try to put more effort into bringing similarly spiky people together - better discovery infrastructure and organisation for subcultures, interest groups etc. This is what the early internet did for a lot of geeks and weirdos and boy, was it beautiful to finally find \"your tribe\" for the first time. But restricting community to in-group connections is not enough. As long as we share one planet and one set of resources, more spikiness will need to be counterbalanced by more cross-pollination. We will need to find ways to grow people who are less alike, and at the same time more interested in each other.",
+                                        "zh": "2. 共同体。棱角分明的人，按定义会有更少的共同基础。这可能导致孤独流行病进一步恶化，最终走向灭绝。我们有几种办法来应对。我们可以更努力地把相似地棱角分明的人聚在一起——为亚文化、兴趣团体等提供更好的发现基础设施和组织。早期互联网就是这样成就了一大批极客和怪人；天哪，第一次找到「自己的部落」，是多么美好。但把共同体限制在圈内连接是不够的。只要我们还共享一个星球、一套资源，更多的棱角就必须用更多的交叉授粉来平衡。我们需要找到办法，培养彼此不那么相像、同时又对彼此更感兴趣的人。"
+                                },
+                                {
+                                        "id": "26",
+                                        "n": 26,
+                                        "start": 882.864,
+                                        "end": 943.536,
+                                        "en": "3. Economy. For the majority of people, our economy is not very good at rewarding failure. And yet weird people will need to do more weird things. And weird things are less likely to succeed. UBI may or may not be the answer. Academia provides an early reference: the whole idea of tenured professorship is that guaranteeing employment without the pressure to teach or publish or hunt for grants should encourage scientists to pursue more risky research paths and more long-term projects that may or may not pay off. And yet the evidence on whether this actually works is not as strong as you'd hope for. Simply removing the pressure is likely not enough, even for the very selected group of intellectually spiky and self-motivated people. So we will need to find ways of proactively incentivising and rewarding the more risky, blue-sky and long-term human endeavours in the post-normal economy. Otherwise a simple lifting of pressure in the form of UBI could easily lead to mostly \"dead wood\".",
+                                        "zh": "3. 经济。对大多数人来说，我们的经济并不擅长奖励失败。可怪人将需要做更多怪异的事。而怪异的事更不太可能成功。全民基本收入（UBI）也许是答案，也许不是。学术界提供了一个早期参照：终身教职的整套理念是，在没有教学、发表或申请经费压力的前提下保障工作，应当鼓励科学家走上更冒险的研究路径，以及那些成败未卜的长期项目。然而，关于这是否真的有效，证据并不如你希望的那样有力。仅仅撤去压力，很可能还不够，即便对象是经过严格筛选、智识上棱角分明且自我驱动的那群人。因此在后常态经济中，我们需要找到办法，主动激励并奖励那些更冒险、更天马行空、更长期的人类事业。否则，仅以全民基本收入的形式解除压力，很容易导致大部分人变成「枯木」。"
+                                },
+                                {
+                                        "id": "27",
+                                        "n": 27,
+                                        "start": 944.256,
+                                        "end": 958.368,
+                                        "en": "The world of the weird is not destined to be wonderful. But we have a chance. And the transition to it will undoubtedly be painful, and will take a few generations. But a few generations is a very short time in the grand picture of history.",
+                                        "zh": "怪人的世界并非注定美好。但我们有机会。通往它的过渡无疑会是痛苦的，并且需要几代人的时间。而几代人，在历史的宏大图景里，只是很短的一段时间。"
+                                },
+                                {
+                                        "id": "28",
+                                        "n": 28,
+                                        "start": 959.088,
+                                        "end": 993.744,
+                                        "en": "For thousands of years leaning into your weirdness only made sense if you couldn't help it. For thousands of years our societies and economies were only possible if the overwhelming majority of their human members suppressed their inner strangeness most of the time. Yet, I believe that thanks to AI, the days of dominant human normalcy are numbered. We are now entering the times of the strange, where weird-maxxing is set to become the rational strategy for most humans. I humbly suggest you get ready for the always-on and ever-present Burning Man. Because, whether you are ready or not, it's coming to sweep us all.",
+                                        "zh": "几千年来，一头扎进自己的怪异，只有在你别无选择时才说得通。几千年来，我们的社会和经济之所以可能，只是因为其中绝大多数人类成员在大多数时候都压抑着内在的奇异。然而我相信，多亏了人工智能，人类常态主导的日子已经屈指可数。我们正在进入奇异的时代，对大多数人来说，「把怪异拉满」即将成为理性策略。我谦逊地建议你，为那个全天候、无处不在的火人节做好准备。因为无论你准备好与否，它都将来临，把我们所有人席卷而去。"
+                                }
+                        ]
+                </script>
+                <script>
+                        (function () {
+                                var segments = JSON.parse(
+                                        document.getElementById("segment-data")
+                                                .textContent,
+                                );
+                                var audio = document.getElementById("audio");
+                                var playBtn =
+                                        document.getElementById("playBtn");
+                                var prevBtn =
+                                        document.getElementById("prevBtn");
+                                var nextBtn =
+                                        document.getElementById("nextBtn");
+                                var seek = document.getElementById("seek");
+                                var curTime =
+                                        document.getElementById("curTime");
+                                var durTime =
+                                        document.getElementById("durTime");
+                                var nowLabel =
+                                        document.getElementById("nowLabel");
+                                var nodes = Array.prototype.slice.call(
+                                        document.querySelectorAll(".seg"),
+                                );
+                                var active = -1;
+                                var seeking = false;
+                                var raf = 0;
+
+                                function fmt(t) {
+                                        if (!isFinite(t) || t < 0) t = 0;
+                                        var s = Math.floor(t + 0.0001);
+                                        return (
+                                                Math.floor(s / 60) +
+                                                ":" +
+                                                String(s % 60).padStart(2, "0")
+                                        );
+                                }
+
+                                function indexAt(t) {
+                                        var i = 0;
+                                        for (
+                                                var k = 0;
+                                                k < segments.length;
+                                                k++
+                                        ) {
+                                                if (
+                                                        t + 0.0005 >=
+                                                        segments[k].start
+                                                )
+                                                        i = k;
+                                        }
+                                        return i;
+                                }
+
+                                function setActive(i, scroll) {
+                                        if (i === active) return;
+                                        if (active >= 0 && nodes[active])
+                                                nodes[active].classList.remove(
+                                                        "is-active",
+                                                );
+                                        active = i;
+                                        var el = nodes[i];
+                                        if (el) {
+                                                el.classList.add("is-active");
+                                                if (scroll) {
+                                                        var rect =
+                                                                el.getBoundingClientRect();
+                                                        var bar =
+                                                                document.getElementById(
+                                                                        "playerBar",
+                                                                );
+                                                        var barH = bar
+                                                                ? bar.offsetHeight +
+                                                                  24
+                                                                : 140;
+                                                        var visTop = 16;
+                                                        var visBottom =
+                                                                window.innerHeight -
+                                                                barH;
+                                                        if (
+                                                                rect.top <
+                                                                        visTop ||
+                                                                rect.bottom >
+                                                                        visBottom
+                                                        ) {
+                                                                el.scrollIntoView(
+                                                                        {
+                                                                                behavior: "smooth",
+                                                                                block: "center",
+                                                                        },
+                                                                );
+                                                        }
+                                                }
+                                        }
+                                        nowLabel.textContent =
+                                                "第 " +
+                                                (i + 1) +
+                                                " / " +
+                                                segments.length +
+                                                " 段";
+                                }
+
+                                function tick(fromUser) {
+                                        var t = audio.currentTime || 0;
+                                        if (!seeking) seek.value = String(t);
+                                        curTime.textContent = fmt(t);
+                                        setActive(
+                                                indexAt(t),
+                                                !fromUser && !audio.paused,
+                                        );
+                                }
+
+                                function playFrom(i) {
+                                        var seg = segments[i];
+                                        if (!seg) return;
+                                        audio.currentTime = seg.start;
+                                        setActive(i, false);
+                                        var p = audio.play();
+                                        if (p && p.catch)
+                                                p.catch(function () {});
+                                }
+
+                                function toggle() {
+                                        if (audio.paused) {
+                                                var p = audio.play();
+                                                if (p && p.catch)
+                                                        p.catch(function () {});
+                                        } else {
+                                                audio.pause();
+                                        }
+                                }
+
+                                playBtn.addEventListener("click", toggle);
+                                prevBtn.addEventListener("click", function () {
+                                        var i = indexAt(audio.currentTime || 0);
+                                        if (
+                                                (audio.currentTime || 0) -
+                                                        segments[i].start <
+                                                        1.2 &&
+                                                i > 0
+                                        )
+                                                i -= 1;
+                                        playFrom(i);
+                                });
+                                nextBtn.addEventListener("click", function () {
+                                        var i = Math.min(
+                                                segments.length - 1,
+                                                indexAt(
+                                                        audio.currentTime || 0,
+                                                ) + 1,
+                                        );
+                                        playFrom(i);
+                                });
+
+                                nodes.forEach(function (el, i) {
+                                        el.addEventListener(
+                                                "click",
+                                                function () {
+                                                        playFrom(i);
+                                                },
+                                        );
+                                        el.addEventListener(
+                                                "keydown",
+                                                function (e) {
+                                                        if (
+                                                                e.key ===
+                                                                        "Enter" ||
+                                                                e.key === " "
+                                                        ) {
+                                                                e.preventDefault();
+                                                                playFrom(i);
+                                                        }
+                                                },
+                                        );
+                                });
+
+                                seek.addEventListener(
+                                        "pointerdown",
+                                        function () {
+                                                seeking = true;
+                                        },
+                                );
+                                seek.addEventListener("pointerup", function () {
+                                        seeking = false;
+                                        tick(true);
+                                });
+                                seek.addEventListener("input", function () {
+                                        audio.currentTime = parseFloat(
+                                                seek.value,
+                                        );
+                                        tick(true);
+                                });
+
+                                audio.addEventListener("play", function () {
+                                        playBtn.textContent = "❚❚";
+                                        playBtn.setAttribute(
+                                                "aria-label",
+                                                "暂停",
+                                        );
+                                        playBtn.title = "暂停";
+                                        if (!raf) {
+                                                var loop = function () {
+                                                        tick(false);
+                                                        raf =
+                                                                requestAnimationFrame(
+                                                                        loop,
+                                                                );
+                                                };
+                                                raf =
+                                                        requestAnimationFrame(
+                                                                loop,
+                                                        );
+                                        }
+                                });
+                                audio.addEventListener("pause", function () {
+                                        playBtn.textContent = "▶";
+                                        playBtn.setAttribute(
+                                                "aria-label",
+                                                "播放",
+                                        );
+                                        playBtn.title = "播放";
+                                        if (raf) {
+                                                cancelAnimationFrame(raf);
+                                                raf = 0;
+                                        }
+                                        tick(true);
+                                });
+                                audio.addEventListener("ended", function () {
+                                        setActive(segments.length - 1, false);
+                                });
+                                audio.addEventListener(
+                                        "loadedmetadata",
+                                        function () {
+                                                if (
+                                                        isFinite(
+                                                                audio.duration,
+                                                        ) &&
+                                                        audio.duration > 0
+                                                ) {
+                                                        seek.max = String(
+                                                                audio.duration,
+                                                        );
+                                                        durTime.textContent =
+                                                                fmt(
+                                                                        audio.duration,
+                                                                );
+                                                }
+                                        },
+                                );
+                                audio.addEventListener("error", function () {
+                                        nowLabel.textContent =
+                                                "音频无法加载，请用本地服务器打开";
+                                });
+                                audio.addEventListener(
+                                        "timeupdate",
+                                        function () {
+                                                if (!raf) tick(false);
+                                        },
+                                );
+
+                                document.addEventListener(
+                                        "keydown",
+                                        function (e) {
+                                                var tag =
+                                                        (e.target &&
+                                                                e.target
+                                                                        .tagName) ||
+                                                        "";
+                                                if (
+                                                        tag === "INPUT" ||
+                                                        tag === "TEXTAREA" ||
+                                                        tag === "BUTTON" ||
+                                                        tag === "A"
+                                                )
+                                                        return;
+                                                if (
+                                                        e.key === " " ||
+                                                        e.code === "Space"
+                                                ) {
+                                                        e.preventDefault();
+                                                        toggle();
+                                                } else if (
+                                                        e.key === "ArrowLeft"
+                                                ) {
+                                                        e.preventDefault();
+                                                        prevBtn.click();
+                                                } else if (
+                                                        e.key === "ArrowRight"
+                                                ) {
+                                                        e.preventDefault();
+                                                        nextBtn.click();
+                                                }
+                                        },
+                                );
+
+                                setActive(0, false);
+                        })();
+                </script>
+        </body>
+</html>
